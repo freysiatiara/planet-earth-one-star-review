@@ -38,6 +38,8 @@ def main():
         )
     if not text.strip():
         raise ValueError("entry must not be only whitespace")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
     path = resolve_output_path()
     directory = os.path.dirname(path)
     if directory:
